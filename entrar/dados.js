@@ -1,10 +1,12 @@
 // Tudo aqui é inventado. Os prazos de retorno são exemplos: quem define é a Dra. Flávia.
 const AREAS={sorriso:'Sorriso',rosto:'Rosto',pele:'Pele'};
-const TRAT={ // nome, área, duração em minutos, retorno em meses (exemplo; 0 = sem lembrete)
- facetas:['Facetas em resina','sorriso',120,6],porcelana:['Facetas de porcelana','sorriso',90,12],reabilitacao:['Reabilitação oral','sorriso',90,6],clareamento:['Clareamento','sorriso',60,12],implante:['Próteses e implantes','sorriso',90,6],gengiva:['Plástica gengival','sorriso',60,0],
+const TRAT={ // nome, área, duração em minutos, meses (exemplo; 0 = não mostra). Em estética é a duração típica do efeito; em preventivo, o intervalo do lembrete
+ facetas:['Facetas em resina','sorriso',120,0],porcelana:['Facetas de porcelana','sorriso',90,0],reabilitacao:['Reabilitação oral','sorriso',90,0],clareamento:['Clareamento','sorriso',60,12],implante:['Próteses e implantes','sorriso',90,0],gengiva:['Plástica gengival','sorriso',60,0],limpeza:['Limpeza','sorriso',45,4],
  labios:['Preenchimento labial','rosto',60,12],liplift:['Lip lift','rosto',90,0],toxina:['Toxina botulínica','rosto',30,4],preenchimento:['Preenchimento facial','rosto',60,12],fios:['Fios de PDO','rosto',60,12],wlift:['WLIFT®','rosto',60,12],bichectomia:['Bichectomia','rosto',90,0],
  fibrina:['Rich Fibrin','pele',60,6],bio:['Bioestimuladores de colágeno','pele',60,12],bioforce:['BIOFORCE®','pele',60,6],micro:['Microagulhamento','pele',60,3],
  avaliacao:['Avaliação','',60,0],retorno:['Retorno','',30,0],consulta:['Consulta','',60,0]};
+// Regra da Dra. Flávia: só o que é preventivo gera mensagem de lembrete. Em estética ninguém é chamado; a paciente vê a duração quando entra e decide.
+const PREVENTIVO=new Set(['limpeza']);
 const SIT={aconfirmar:'A confirmar',confirmada:'Confirmada',feita:'Feita',faltou:'Faltou',cancelada:'Cancelada'};
 function exemplo(dia){ // dia(k): data do k-ésimo dia útil a partir de hoje
  const P=[['helena','Helena Marques',46],['beatriz','Beatriz Lobato',38],['renata','Renata Siqueira',52],['otavio','Otávio Brandão',49],['lucia','Lúcia Ferraz',61],['camila','Camila Antunes',33],['marina','Marina Prado',41],['paulo','Paulo Teles',57],['joana','Joana Vidigal',36],['teresa','Teresa Amaral',64],['clara','Clara Nogueira',29],['ines','Inês Bastos',55]].map(([id,nome,idade])=>({id,nome,idade,nota:''}));
@@ -24,6 +26,7 @@ function exemplo(dia){ // dia(k): data do k-ésimo dia útil a partir de hoje
   c('beatriz','avaliacao',-9,'09:00','feita','Ensaio do sorriso.','Facetas em resina.'),c('beatriz','toxina',-91,'17:00','feita','Aplicação em testa.','Repetir em quatro meses.'),
   c('renata','toxina',-88,'10:00','feita','Aplicação em testa e pescoço.','Repetir em quatro meses.'),c('renata','micro',-70,'10:00','feita','Sessão no rosto.','Repetir em três meses.'),c('renata','labios',-270,'10:00','feita','Hidratação dos lábios.','Reavaliar em um ano.'),
   c('joana','toxina',-80,'16:00','feita','Aplicação em testa.','Repetir em quatro meses.'),c('ines','facetas',-134,'09:00','feita','Facetas nos seis dentes da frente.','Revisão em seis meses.'),
+  c('lucia','limpeza',-82,'09:00','feita','Limpeza e orientação.'),c('paulo','limpeza',-96,'09:00','feita','Limpeza e orientação.'),c('helena','limpeza',-40,'09:00','feita','Limpeza e orientação.'),
   c('camila','clareamento',-256,'14:00','feita','Clareamento finalizado.','Reavaliar em um ano.')];
  return{P,C,
   // compromissos que a Dra. Flávia criou direto no Google Agenda e o sistema ainda não ligou a uma ficha

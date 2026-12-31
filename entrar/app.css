@@ -19,6 +19,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .marcas{display:grid;gap:.6rem}.marcas button{display:flex;align-items:center;justify-content:center;gap:.7rem;background:#fff;color:#201812;border-color:#fff;min-height:48px}.marcas button:hover{background:#f3ece2}
 .ou{display:flex;align-items:center;gap:1rem;margin:1rem 0;color:#cdbba9;font-size:.9rem}.ou::before,.ou::after{content:'';flex:1;height:1px;background:rgb(216 184 115/.3)}.linha{width:100%;min-height:48px;border-color:var(--ouro)}.linha:hover{background:rgb(216 184 115/.14);border-color:var(--ouro)}.cartao .peq{margin-top:1.4rem}
 .so1{margin-top:1.8rem}.so1 button{min-height:54px;font-size:1.08rem}
+.exemplos{display:grid;gap:.6rem}.dura .leve{font-size:.97rem}.dura button{margin-top:.6rem}
 
 /* topo */
 .topo{position:sticky;top:0;z-index:5;background:var(--choc);color:var(--marfim);display:flex;align-items:center;gap:1.5rem;padding:.7rem max(var(--m),env(safe-area-inset-right)) .7rem max(var(--m),env(safe-area-inset-left))}.topo .logo{margin-right:auto}
